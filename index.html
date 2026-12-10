@@ -1,1 +1,220 @@
-index.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Nutrition - Online Store</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f4f5f7;
+ color:#222;
+}
+header{
+ background:#111;
+ color:white;
+ padding:22px 15px;
+ text-align:center;
+}
+header h1{color:#b5ff00;margin:0}
+header p{margin:8px 0 0}
+nav{
+ background:#222;
+ padding:12px;
+ text-align:center;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:12px;
+}
+.banner{
+ background:linear-gradient(120deg,#111,#444);
+ color:white;
+ text-align:center;
+ padding:40px 15px;
+}
+.banner h2{color:#b5ff00;font-size:28px}
+.container{padding:18px}
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:15px;
+}
+.product{
+ background:white;
+ border-radius:12px;
+ padding:15px;
+ text-align:center;
+ box-shadow:0 2px 8px #ddd;
+}
+.product .pic{
+ background:#e9f1d8;
+ border-radius:10px;
+ font-size:55px;
+ padding:25px 5px;
+}
+.product h3{font-size:17px}
+.price{font-weight:bold;color:#16852b}
+button{
+ background:#b5ff00;
+ color:#111;
+ border:0;
+ padding:11px 14px;
+ border-radius:7px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.cart{
+ background:white;
+ padding:18px;
+ margin-top:20px;
+ border-radius:12px;
+}
+.cart button{margin:5px}
+footer{
+ background:#111;
+ color:white;
+ text-align:center;
+ padding:25px 12px;
+ margin-top:25px;
+}
+footer a{color:#b5ff00}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>MY NUTRITION</h1>
+<p>Your Fitness, Our Priority 💪</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#cart">Cart</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section class="banner" id="home">
+<h2>WELCOME TO MY NUTRITION</h2>
+<p>Protein | Creatine | Pre Workout | Supplements</p>
+<p>Best Deals & Fitness Products</p>
+</section>
+
+<div class="container" id="products">
+<h2>Our Products</h2>
+
+<div class="products">
+
+<div class="product">
+<div class="pic">🥤</div>
+<h3>Creatine + Pre Workout Combo</h3>
+<p>Free Shaker</p>
+<p class="price">₹1399</p>
+<button onclick="add('Creatine + Pre Workout Combo',1399)">
+Add to Cart
+</button>
+</div>
+
+<div class="product">
+<div class="pic">💪</div>
+<h3>Muscle One Creatine</h3>
+<p class="price">Price on request</p>
+<button onclick="add('Muscle One Creatine',0)">
+Add to Cart
+</button>
+</div>
+
+<div class="product">
+<div class="pic">⚡</div>
+<h3>The King Pre Workout</h3>
+<p class="price">Price on request</p>
+<button onclick="add('The King Pre Workout',0)">
+Add to Cart
+</button>
+</div>
+
+<div class="product">
+<div class="pic">🥜</div>
+<h3>Peanut Butter</h3>
+<p class="price">Price on request</p>
+<button onclick="add('Peanut Butter',0)">
+Add to Cart
+</button>
+</div>
+
+</div>
+
+<div class="cart" id="cart">
+<h2>🛒 My Cart</h2>
+<div id="items">Your cart is empty</div>
+<h3 id="total">Total: ₹0</h3>
+<button onclick="order()">Order on WhatsApp</button>
+</div>
+</div>
+
+<footer id="contact">
+<h2>MY NUTRITION</h2>
+<p>Shop No. 11, Opp. PNB Bank, Model Town, Sonipat</p>
+<p>Yash: 9034601771</p>
+<p>Javed: 7027215212</p>
+<p>Contact us for orders and product details</p>
+</footer>
+
+<script>
+let cart=[];
+
+function add(name,price){
+ cart.push({name,price});
+ show();
+}
+
+function show(){
+ let html='';
+ let total=0;
+
+ cart.forEach((item,i)=>{
+ html+=`<p>${item.name} 
+ <button onclick="removeItem(${i})">Remove</button></p>`;
+ total+=item.price;
+ });
+
+ document.getElementById('items').innerHTML=
+ html || 'Your cart is empty';
+
+ document.getElementById('total').innerText=
+ 'Total: ₹'+total;
+}
+
+function removeItem(i){
+ cart.splice(i,1);
+ show();
+}
+
+function order(){
+ if(cart.length===0){
+ alert('Please add products first');
+ return;
+ }
+
+ let msg='Hello My Nutrition, I want to order:%0A';
+ cart.forEach(item=>{
+ msg+=encodeURIComponent(item.name)+'%0A';
+ });
+
+ msg+='%0A'+encodeURIComponent(
+ 'Please confirm final price and availability.'
+ );
+
+ window.open('https://wa.me/917027215212?text='+msg,'_blank');
+}
+</script>
+
+</body>
+</html>
